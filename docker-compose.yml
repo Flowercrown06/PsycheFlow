@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15
+    container_name: psyche-postgres
+    environment:
+      POSTGRES_DB: mind_ease_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: your_password
+    ports:
+      - "5440:5432"  # Sol tərəf sənin kompüterinin portudur (Xarici), sağ tərəf Docker-in daxili portudur
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
